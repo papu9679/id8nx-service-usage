@@ -14,7 +14,7 @@ Open [the dashboard](http://127.0.0.1:3001). Express serves the React build and 
 
 To use MongoDB, copy `.env.example` to `.env`, set `MONGODB_URI` to a running MongoDB instance, and run `npm start`. On startup the app seeds an empty collection with the supplied observations. If the collection already has imported usage documents, the app reads those documents instead. Import one document per observation using the same fields as the supplied JSON. Keep local credentials in `.env`, which Git ignores.
 
-For development with live reload, run `npm run dev:api` and `npm run dev:client` in separate terminals.
+For development with live reload, run `npm run dev`. Open the local URL printed by Vite (usually http://127.0.0.1:5173). Vite forwards API calls to Express on port 3001. If that port is busy, set `PORT` in `.env` before starting. Press Ctrl+C to stop both servers.
 
 ## Data handling
 

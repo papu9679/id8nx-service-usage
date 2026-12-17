@@ -10,6 +10,7 @@
   "scripts": {
     "start": "npm run build && node --env-file-if-exists=.env server/index.js",
     "build": "vite build",
+    "dev": "concurrently --kill-others --names api,client \"npm run dev:api\" \"npm run dev:client\"",
     "dev:api": "node --env-file-if-exists=.env --watch server/index.js",
     "dev:client": "vite --host 127.0.0.1",
     "test": "node --test"
@@ -21,6 +22,7 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "concurrently": "^9.2.5",
     "vite": "^7.0.0"
   }
 }
